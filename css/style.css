@@ -84,7 +84,7 @@ body{
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 30px 50px;
+  padding: 25px 50px;
   background: #fff;
 }
 .header::after {
@@ -109,6 +109,16 @@ body{
 }
 .logo span.main_color{
   color: var(--color-primary);
+}
+/* 로고: 위 '전남광주통합특별시' / 아래 '광주버스운행정보' */
+.header .logo a{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: 1;
+}
+.header .logo .logo_sub{
+  line-height: 1;
 }
 .gnb {
   align-self: stretch;
@@ -3719,7 +3729,7 @@ section.sitemap h2 span{
 
 @media (max-width: 1024px) {
   .header {
-    padding: 30px;
+    padding: 25px 30px;
   }
   .inner_wrap{
     flex-direction: column;
@@ -3910,7 +3920,7 @@ section.sitemap h2 span{
     padding: 0 20px;
   }
   .header {
-    padding: 20px;
+    padding: 15px 20px;
   }
   .tab_title div{
     font-size: 16px;
@@ -3921,7 +3931,7 @@ section.sitemap h2 span{
     padding: 0 18px;
   }
   .header {
-    padding: 20px 18px;
+    padding: 26px 18px 27px;
   }
   .sm_d_block{
     display: block;
@@ -4101,6 +4111,113 @@ section.sitemap h2 span{
 .search_tags a:hover{
   color: var(--color-primary);
 }
+
+/* ==================================
+   s: main visual animation
+================================== */
+
+/* 타이틀 진입 및 흔들림 */
+.visual_title{
+  opacity: 0;
+  animation: title_arrive 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes title_arrive{
+  0%{
+    opacity: 0;
+    transform: translateX(-120vw) skewX(-12deg);
+  }
+
+  60%{
+    opacity: 1;
+    transform: translateX(25px) skewX(4deg);
+  }
+
+  70%{
+    transform: translateX(-18px) skewX(-3deg);
+  }
+
+  80%{
+    transform: translateX(12px) skewX(2deg);
+  }
+
+  88%{
+    transform: translateX(-8px) skewX(-1deg);
+  }
+
+  94%{
+    transform: translateX(4px) skewX(0);
+  }
+
+  100%{
+    opacity: 1;
+    transform: translateX(0) skewX(0);
+  }
+}
+
+
+/* 지도 배경 등장 */
+.main_visual .visual_bg{
+  opacity: 0;
+  animation: visual_bg_show 1.2s ease-out 1.5s forwards;
+}
+
+@keyframes visual_bg_show{
+  0%{
+    opacity: 0;
+  }
+
+  100%{
+    opacity: 1;
+  }
+}
+
+
+/* 검색창 등장 */
+.main_search{
+  opacity: 0;
+  transform: translateY(35px);
+  animation: content_up 0.8s ease-out 1.5s forwards;
+}
+
+
+/* 검색 태그 등장 */
+.search_tags{
+  opacity: 0;
+  transform: translateY(35px);
+  animation: content_up 0.8s ease-out 1.8s forwards;
+}
+
+
+/* 아래에서 위로 등장 */
+@keyframes content_up{
+  0%{
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  100%{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* 모션 최소화 설정 */
+@media (prefers-reduced-motion: reduce){
+  .visual_title,
+  .main_visual .visual_bg,
+  .main_search,
+  .search_tags{
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==================================
+   e: main visual animation
+================================== */
 
 /* main board */
 .main_board .main_inner{
