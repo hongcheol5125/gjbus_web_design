@@ -4632,43 +4632,53 @@ section.sitemap h2 span{
   }
   .main_service{
     height: auto;
-    margin-top: 60px;
-    padding-bottom: 80px;
+    margin-top: 50px;
+    padding-bottom: 40px;
   }
   .main_service .service_bg{
     left: 0;
     width: 100%;
-    border-top-right-radius: 150px;
+    border-top-right-radius: 100px;
   }
   .main_service .bg_text{
-    top: 70px;
-    right: 20px;
-    font-size: 50px;
-    letter-spacing: -2px;
+    top: 64px;
+    right: 16px;
+    font-size: 34px;
+    letter-spacing: -1.5px;
   }
   .main_service .service_tab{
     left: 0;
-    width: 220px;
-    height: 80px;
-    border-radius: 0 0 120px 0;
+    width: 180px;
+    height: 60px;
+    padding-bottom: 0;
+    border-radius: 0 0 100px 0;
+  }
+  .main_service .service_tab .main_title{
+    font-size: 22px;
   }
   .main_service .service_tab::before{
     display: none;
   }
+  /* 아이콘 4개를 한 줄로, 크기 70% */
   .service_list{
-    flex-wrap: wrap;
-    gap: 40px 0;
-    padding-top: 140px;
+    flex-wrap: nowrap;
+    gap: 0;
+    padding: 110px 10px 0;
     margin-left: 0;
   }
   .service_list li{
-    width: 50%;
+    width: 25%;
   }
   .service_list a{
-    gap: 18px;
+    gap: 10px;
+  }
+  .service_list .icon{
+    zoom: 0.7;
   }
   .service_list span{
-    font-size: 17px;
+    font-size: 14px;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
   }
 }
 /* e: main */
