@@ -4271,18 +4271,18 @@ section.sitemap h2 span{
   line-height: 1;
   color: #59616d;
 }
-.main_notice_list li:first-child a,
-.main_notice_list a:hover{
+.main_notice_list a:hover,
+.main_notice_list a:focus-visible{
   background: var(--color-primary);
 }
-.main_notice_list li:first-child .subject,
-.main_notice_list li:first-child .date,
 .main_notice_list a:hover .subject,
-.main_notice_list a:hover .date{
+.main_notice_list a:hover .date,
+.main_notice_list a:focus-visible .subject,
+.main_notice_list a:focus-visible .date{
   color: var(--color-white);
 }
-.main_notice_list li:first-child .new,
-.main_notice_list a:hover .new{
+.main_notice_list a:hover .new,
+.main_notice_list a:focus-visible .new{
   color: #fec539;
 }
 
