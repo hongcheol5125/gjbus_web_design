@@ -3960,7 +3960,7 @@ section.sitemap h2 span{
 }
 .main_title{
   font-family: 'Paperlogy';
-  font-size: 34px;
+  font-size: 30px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0;
@@ -3975,6 +3975,10 @@ section.sitemap h2 span{
 .news_btns img,
 .notice_head .more_btn img{
   flex-shrink: 0;
+}
+.visual_title img,
+.news_btns img,
+.notice_head .more_btn img{
   width: auto;
   height: auto;
   max-width: none;
@@ -3983,7 +3987,7 @@ section.sitemap h2 span{
 /* main visual */
 .main_visual{
   position: relative;
-  padding: 139px 0 145px;
+  padding: 70px 0 80px;
 }
 .main_visual .visual_bg{
   position: absolute;
@@ -4001,6 +4005,7 @@ section.sitemap h2 span{
   align-items: flex-end;
   justify-content: center;
   padding-right: 30px;
+  zoom: 0.72;
 }
 .visual_title .point{
   display: flex;
@@ -4040,24 +4045,28 @@ section.sitemap h2 span{
 }
 .main_search{
   position: relative;
-  max-width: 860px;
-  height: 80px;
-  margin: 26px auto 0;
+  max-width: 720px;
+  height: 64px;
+  margin: 22px auto 0;
 }
 .main_search input{
   width: 100%;
   height: 100%;
-  padding: 0 100px 0 50px;
+  padding: 0 84px 0 36px;
   border: 1.5px solid var(--color-primary);
   border-radius: 60px;
   background: #fefefe;
-  font-size: 20px;
+  font-size: 18px;
   color: var(--color-text);
   outline: none;
 }
 .main_search input::placeholder{
   color: #999;
-  font-size: 20px;
+  font-size: 18px;
+}
+.main_search .search_btn img{
+  width: 28px;
+  height: 28px;
 }
 .main_search .search_btn{
   position: absolute;
@@ -4066,8 +4075,8 @@ section.sitemap h2 span{
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 80px;
-  height: 80px;
+  width: 64px;
+  height: 64px;
   border: 0;
   border-radius: 100px;
   background: var(--color-primary);
@@ -4077,7 +4086,7 @@ section.sitemap h2 span{
   justify-content: center;
   flex-wrap: wrap;
   gap: 4px 20px;
-  margin-top: 26px;
+  margin-top: 18px;
   padding-left: 1px;
 }
 .search_tags span,
@@ -4100,16 +4109,16 @@ section.sitemap h2 span{
   gap: 35px;
 }
 .board_news{
-  flex: 0 1 1000px;
+  flex: 0 1 840px;
   min-width: 0;
 }
 .board_notice{
-  flex: 0 1 685px;
+  flex: 1 1 685px;
   min-width: 0;
 }
 .board_news .main_title,
 .notice_head{
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 .news_slider{
   position: relative;
@@ -4214,12 +4223,12 @@ section.sitemap h2 span{
 .main_notice_list{
   display: flex;
   flex-direction: column;
-  gap: 21px;
+  gap: 20px;
 }
 .main_notice_list a{
   display: flex;
   align-items: center;
-  height: 80px;
+  height: 64px;
   padding: 0 30px;
   border-radius: 30px;
   background: #f7f7f9;
@@ -4230,7 +4239,7 @@ section.sitemap h2 span{
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 500;
   line-height: 1;
   color: var(--color-black);
@@ -4393,11 +4402,11 @@ section.sitemap h2 span{
 }
 @media (max-width: 1024px) {
   .main_visual{
-    padding: 80px 0 100px;
+    padding: 60px 0 70px;
   }
   .visual_title{
     padding-right: 0;
-    zoom: 0.7;
+    zoom: 0.62;
   }
   .main_service .bg_text{
     font-size: 80px;
