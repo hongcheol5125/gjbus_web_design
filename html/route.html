@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="">
+  <!-- s: og -->
+  <meta property="og:locale" content="ko_kr">
+  <meta property="og:locale:alternate" content="en_us">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="전남광주통합특별시 광주버스운행정보">
+  <meta property="og:site_name" content="전남광주통합특별시 광주버스운행정보">
+  <meta property="og:url" content="">
+  <meta property="og:description" content="">
+  <meta property="og:image" content="">
+  <meta property="og:image:width" content="1100">
+  <meta property="og:image:height" content="740">
+  <!-- e: og -->
+  <title>광주버스운행정보</title>
+  <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon">
+  <link rel="stylesheet" href="../common/css/common.css">
+  <link rel="stylesheet" href="../common/css/reset.css">
+  <link rel="stylesheet" href="../common/css/typography.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+  <div class="ir_su">전남광주통합특별시 광주버스운행정보</div>
+  <div class="gnb_dim"></div>
+  <div class="m_gnb_dim"></div>
+  <div id="header"></div>
+
+  <!-- s: main -->
+  <main>
+    <h1 class="ir_su">경로검색</h1>
+    <!-- s: 카카오맵 길찾기 -->
+    <div class="kr_frame_box">
+      <iframe class="kr_frame" id="krFrame" title="카카오맵 길찾기"
+        data-src-desk="https://map.kakao.com/?target=traffic"
+        data-src-mobile="https://m.map.kakao.com/actions/routeView?service=GJITSM"
+        src="https://map.kakao.com/?target=traffic"></iframe>
+      <noscript>
+        <div class="kr_noscript">
+          <a class="kr_noscript_btn" href="https://map.kakao.com/?target=traffic" target="_blank" rel="noopener">카카오맵에서 길찾기 열기 (새 창)</a>
+        </div>
+      </noscript>
+    </div>
+    <!-- e: 카카오맵 길찾기 -->
+  </main>
+  <!-- e: main -->
+
+
+  <script src="../common/js/jquery-3.7.1.min.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    // 화면 폭에 따라 PC용 / 모바일용 카카오맵 주소로 바꿔 넣기
+    (function () {
+      const frame = document.getElementById('krFrame');
+      if (!frame) return;
+      const mq = window.matchMedia('(max-width: 768px)');
+      function setSrc() {
+        const src = mq.matches ? frame.dataset.srcMobile : frame.dataset.srcDesk;
+        if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
+      }
+      setSrc();
+      mq.addEventListener('change', setSrc);
+    })();
+  </script>
+</body>
+
+</html>

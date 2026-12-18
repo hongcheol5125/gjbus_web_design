@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="">
+  <!-- s: og -->
+  <meta property="og:locale" content="ko_kr">
+  <meta property="og:locale:alternate" content="en_us">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="전남광주통합특별시 광주버스운행정보">
+  <meta property="og:site_name" content="전남광주통합특별시 광주버스운행정보">
+  <meta property="og:url" content="">
+  <meta property="og:description" content="">
+  <meta property="og:image" content="">
+  <meta property="og:image:width" content="1100">
+  <meta property="og:image:height" content="740">
+  <!-- e: og -->
+  <title>광주버스운행정보</title>
+  <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon">
+  <link rel="stylesheet" href="../common/css/common.css">
+  <link rel="stylesheet" href="../common/css/reset.css">
+  <link rel="stylesheet" href="../common/css/typography.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+  <div class="ir_su">전남광주통합특별시 광주버스운행정보</div>
+  <div class="gnb_dim"></div>
+  <div class="m_gnb_dim"></div>
+  <div id="header"></div>
+
+  <!-- s: main -->
+  <main>
+    <div class="visual_wrap">
+      <div class="title_wrap">
+        <div class="title">운행시간표</div>
+        <!-- s: breadcrumb -->
+        <div class="breadcrumb">
+          <div><a href="index.html">홈</a></div>
+          <div><img src="../img/icon_arrow_single.svg" alt="구분"></div>
+          <div>버스교통정보</div>
+          <div><img src="../img/icon_arrow_single.svg" alt="구분"></div>
+          <div>운행시간표</div>
+        </div>
+        <!-- e: breadcrumb -->
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="inner_wrap">
+        <!-- s: left_side -->
+        <section class="left_side">
+          <div class="title_area">
+            <div class="title">버스교통정보</div>
+            <div class="en_title">BUS HELPER</div>
+          </div>
+          <div class="lnb_area">
+            <ul class="main">
+              <li><a href="price_info.html">교통카드/요금안내</a></li>
+              <li><a href="free_card.html">무임 교통카드</a></li>
+              <li><a href="bus_stop_num_info.html">정류소 번호 안내</a></li>
+              <li><a href="bus_time.html">운행시간표</a></li>
+            </ul>
+          </div>
+        </section>
+        <!-- e: left_side -->
+        <!-- s: section -->
+        <section class="common ">
+          <h1 class="title">운행시간표</h1>
+
+          <div class="tt_wrap">
+            <!-- s: 노선 검색 · 날짜 -->
+            <div class="tt_side">
+              <div class="tt_search">
+                <div class="ln_search_box">
+                  <svg class="ln_search_icon" width="20" height="20" viewBox="-4.61 -4.82 55.6 55.6" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="19" cy="19" r="17" stroke-width="4"></circle><line x1="32.5334" y1="32.8782" x2="43.8782" y2="43.4666" stroke-width="5"></line><path d="M10.2525 24.7868C7.95785 16.2038 9.19376 12.6793 16.3897 9.00005" stroke-width="3"></path></svg>
+                  <input type="text" id="ttQuery" class="ln_search_input" placeholder="노선번호를 검색하세요" aria-label="노선번호 검색" autocomplete="off">
+                  <button type="button" id="ttClear" class="ln_search_clear" aria-label="검색어 지우기" hidden>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                  </button>
+                </div>
+                <div class="tt_results" id="ttResults" hidden></div>
+              </div>
+
+              <!-- 선택한 노선 -->
+              <div class="tt_route" id="ttRoute" hidden>
+                <div class="tt_route_head">
+                  <span class="tt_route_no" id="ttRouteNo"></span>
+                  <span class="ln_item_type" id="ttRouteType"></span>
+                </div>
+                <p class="tt_route_desc" id="ttRouteDesc"></p>
+              </div>
+
+              <!-- 날짜 선택 -->
+              <div class="tt_date_box">
+                <button type="button" class="tt_date" id="ttDateBtn" aria-haspopup="dialog" aria-expanded="false">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg>
+                  <span class="tt_date_texts">
+                    <span class="tt_date_kicker">날짜 선택</span>
+                    <strong class="tt_date_label" id="ttDateLabel"></strong>
+                  </span>
+                  <svg class="tt_date_chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                </button>
+                <p class="tt_date_hint">키보드 <kbd>←</kbd> <kbd>→</kbd> 로 하루씩 이동</p>
+
+                <div class="tt_cal" id="ttCal" role="dialog" aria-label="날짜 선택" hidden>
+                  <div class="tt_cal_head">
+                    <button type="button" class="tt_cal_nav" id="ttCalPrev" aria-label="이전 달">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+                    </button>
+                    <strong class="tt_cal_month" id="ttCalMonth"></strong>
+                    <button type="button" class="tt_cal_nav" id="ttCalNext" aria-label="다음 달">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                  </div>
+                  <div class="tt_cal_week">
+                    <span class="is_sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="is_sat">토</span>
+                  </div>
+                  <div class="tt_cal_days" id="ttCalDays"></div>
+                  <div class="tt_cal_foot">
+                    <button type="button" class="tr_btn tr_btn_line" id="ttCalToday">오늘</button>
+                    <button type="button" class="tr_btn tr_btn_primary" id="ttCalOk">확인</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- e: 노선 검색 · 날짜 -->
+
+            <!-- s: 시간표 -->
+            <div class="tt_body">
+              <!-- 노선 선택 전 -->
+              <div class="tt_empty" id="ttEmpty">
+                <strong class="tt_empty_title">노선을 선택하면 시간표를 보여드려요</strong>
+                <p class="tt_empty_desc">왼쪽에서 노선번호를 검색하면 선택한 날짜의<br>시간별 출발 시각을 한눈에 확인할 수 있어요.</p>
+              </div>
+
+              <div class="tt_view" id="ttView" hidden>
+                <div class="tt_summary">
+                  <div>
+                    <strong class="tt_summary_title" id="ttSummaryTitle"></strong>
+                    <p class="tt_summary_sub" id="ttSummarySub"></p>
+                  </div>
+                  <div class="tt_next" id="ttNext" hidden>
+                    <i class="tt_next_dot" aria-hidden="true"></i>
+                    <span class="tt_next_texts">
+                      <span class="tt_next_label">다음 출발</span>
+                      <strong class="tt_next_time" id="ttNextTime"></strong>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="tt_stats" id="ttStats"></div>
+
+                <div class="tt_dirs" role="tablist">
+                  <button type="button" class="tt_dir active" role="tab" data-dir="0" aria-selected="true"></button>
+                  <button type="button" class="tt_dir" role="tab" data-dir="1" aria-selected="false"></button>
+                </div>
+
+                <div class="tt_tools">
+                  <button type="button" class="tt_compare_btn" id="ttCompareBtn" aria-pressed="false">
+                    <span class="tt_compare_left">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 4v16M15 4v16M5 9l-3 3 3 3M19 9l3 3-3 3"></path></svg>
+                      상·하행 나란히 보기
+                    </span>
+                    <span class="tt_switch" aria-hidden="true"><i></i></span>
+                  </button>
+                  <div class="tt_legend">
+                    <span><i class="tt_legend_next"></i>다음 차</span>
+                    <span><s class="tt_legend_past">00</s>지난 차</span>
+                    <span><u class="tt_legend_low">00</u>저상버스</span>
+                    <span><i class="tt_legend_note"></i>비고</span>
+                  </div>
+                </div>
+
+                <div class="tt_tables" id="ttTables"></div>
+              </div>
+            </div>
+            <!-- e: 시간표 -->
+          </div>
+        </section>
+        <!-- e: section -->
+      </div>
+    </div>
+  </main>
+  <!-- e: main -->
+
+  <div id="footer"></div>
+  
+
+
+
+  <script src="../common/js/jquery-3.7.1.min.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/line_search.js"></script>
+  <script src="../js/bus_time.js"></script>
+</body>
+
+</html>

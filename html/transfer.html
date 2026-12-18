@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="">
+  <!-- s: og -->
+  <meta property="og:locale" content="ko_kr">
+  <meta property="og:locale:alternate" content="en_us">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="전남광주통합특별시 광주버스운행정보">
+  <meta property="og:site_name" content="전남광주통합특별시 광주버스운행정보">
+  <meta property="og:url" content="">
+  <meta property="og:description" content="">
+  <meta property="og:image" content="">
+  <meta property="og:image:width" content="1100">
+  <meta property="og:image:height" content="740">
+  <!-- e: og -->
+  <title>광주버스운행정보</title>
+  <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon">
+  <link rel="stylesheet" href="../common/css/common.css">
+  <link rel="stylesheet" href="../common/css/reset.css">
+  <link rel="stylesheet" href="../common/css/typography.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+  <div class="ir_su">전남광주통합특별시 광주버스운행정보</div>
+  <div class="gnb_dim"></div>
+  <div class="m_gnb_dim"></div>
+  <div id="header"></div>
+
+  <!-- s: main -->
+  <main>
+    <h1 class="ir_su">환승검색</h1>
+    <div class="bt_wrap ln_page">
+      <!-- s: aside -->
+      <aside class="bt_side ln_side tr_side" aria-label="환승검색">
+
+        <!-- s: 출발·도착 입력 -->
+        <form class="tr_form" id="trForm" autocomplete="off">
+          <div class="tr_inputs">
+            <label class="tr_field">
+              <i class="tr_dot tr_dot_start" aria-hidden="true"></i>
+              <span class="ir_su">출발</span>
+              <input type="text" id="trStart" class="tr_input" placeholder="출발 정류소 검색">
+            </label>
+            <label class="tr_field">
+              <i class="tr_dot tr_dot_end" aria-hidden="true"></i>
+              <span class="ir_su">도착</span>
+              <input type="text" id="trEnd" class="tr_input" placeholder="도착 정류소 검색">
+            </label>
+            <button type="button" class="tr_swap" id="trSwap" aria-label="출발·도착 바꾸기">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M7 4 3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4"></path></svg>
+            </button>
+          </div>
+          <div class="tr_btns">
+            <button type="button" class="tr_btn tr_btn_line" id="trReset">초기화</button>
+            <button type="submit" class="tr_btn tr_btn_primary">검색하기</button>
+          </div>
+        </form>
+        <!-- e: 출발·도착 입력 -->
+
+        <!-- s: 첫 화면 안내 -->
+        <div class="stn_idle tr_idle" id="trIdle">
+          <span class="stn_idle_icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"></path></svg>
+          </span>
+          <h2 class="stn_idle_title">환승 경로를 찾아보세요</h2>
+          <p class="stn_idle_desc">출발지와 도착지를 입력하고 검색하면 해당 단어가 들어간 정류소가 검색돼요. 그중 원하는 정류소를 선택하면 환승 정보를 알 수 있어요.</p>
+        </div>
+        <!-- e: 첫 화면 안내 -->
+
+        <!-- s: 정류소 선택 -->
+        <div class="tr_pick" id="trPick" hidden>
+          <div class="tr_pick_group">
+            <div class="ln_list_head">
+              <span class="ln_list_label"><i class="tr_dot tr_dot_start" aria-hidden="true"></i>출발지 선택</span>
+              <span class="ln_list_count"><b id="trStartCount">0</b>곳</span>
+            </div>
+            <div class="tr_pick_list" id="trStartList" role="radiogroup" aria-label="출발 정류소"></div>
+          </div>
+          <div class="tr_pick_group">
+            <div class="ln_list_head">
+              <span class="ln_list_label"><i class="tr_dot tr_dot_end" aria-hidden="true"></i>도착지 선택</span>
+              <span class="ln_list_count"><b id="trEndCount">0</b>곳</span>
+            </div>
+            <div class="tr_pick_list" id="trEndList" role="radiogroup" aria-label="도착 정류소"></div>
+          </div>
+          <button type="button" class="tr_btn tr_btn_primary tr_btn_full" id="trRouteBtn" disabled>환승노선 검색</button>
+        </div>
+        <!-- e: 정류소 선택 -->
+
+        <!-- s: 환승 결과 -->
+        <div class="tr_result" id="trResult" hidden>
+          <div class="stn_detail_bar">
+            <button type="button" class="stn_detail_back" id="trBack">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+              정류소 다시 선택
+            </button>
+          </div>
+          <div class="tr_result_title">
+            <strong id="trResultFrom"></strong>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            <strong id="trResultTo"></strong>
+          </div>
+          <div class="ln_list_head">
+            <span class="ln_list_label">환승노선</span>
+            <span class="ln_list_count"><b id="trResultCount">0</b>건</span>
+          </div>
+          <div class="tr_cards" id="trCards"></div>
+        </div>
+        <!-- e: 환승 결과 -->
+      </aside>
+      <!-- e: aside -->
+
+      <!-- s: 지도 영역 -->
+      <section class="ln_map">
+        <div class="ln_map_area">
+          <p class="ln_map_placeholder">지도 영역</p>
+        </div>
+        <div class="stn_map_float">
+          <div class="stn_map_head">
+            <strong class="stn_map_title" id="trMapTitle">환승 지도</strong>
+            <span class="stn_map_sub" id="trMapSub">출발·도착 정류소를 선택하면 지도에 표시해요.</span>
+          </div>
+        </div>
+        <div class="ln_map_legend">
+          <span class="ln_legend_item"><i class="ln_legend_dot ln_legend_start"></i>출발</span>
+          <span class="ln_legend_item"><i class="ln_legend_dot tr_legend_transfer"></i>환승</span>
+          <span class="ln_legend_item"><i class="ln_legend_dot ln_legend_end"></i>도착</span>
+        </div>
+      </section>
+      <!-- e: 지도 영역 -->
+    </div>
+  </main>
+  <!-- e: main -->
+
+
+  <script src="../common/js/jquery-3.7.1.min.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/transfer.js"></script>
+</body>
+
+</html>

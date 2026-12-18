@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="">
+  <!-- s: og -->
+  <meta property="og:locale" content="ko_kr">
+  <meta property="og:locale:alternate" content="en_us">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="전남광주통합특별시 광주버스운행정보">
+  <meta property="og:site_name" content="전남광주통합특별시 광주버스운행정보">
+  <meta property="og:url" content="">
+  <meta property="og:description" content="">
+  <meta property="og:image" content="">
+  <meta property="og:image:width" content="1100">
+  <meta property="og:image:height" content="740">
+  <!-- e: og -->
+  <title>광주버스운행정보</title>
+  <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon">
+  <link rel="stylesheet" href="../common/css/common.css">
+  <link rel="stylesheet" href="../common/css/reset.css">
+  <link rel="stylesheet" href="../common/css/typography.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+  <div class="ir_su">전남광주통합특별시 광주버스운행정보</div>
+  <div class="gnb_dim"></div>
+  <div class="m_gnb_dim"></div>
+  <div id="header"></div>
+
+  <!-- s: main -->
+  <main>
+    <h1 class="ir_su">노선검색</h1>
+    <div class="bt_wrap ln_page">
+      <!-- s: aside -->
+      <aside class="bt_side ln_side">
+        <!-- s: 검색 -->
+        <section class="ln_card">
+          <div class="ln_search">
+            <div class="ln_search_box">
+              <svg class="ln_search_icon" width="22" height="22" viewBox="-4.61 -4.82 55.6 55.6" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="19" cy="19" r="17" stroke-width="4"></circle><line x1="32.5334" y1="32.8782" x2="43.8782" y2="43.4666" stroke-width="5"></line><path d="M10.2525 24.7868C7.95785 16.2038 9.19376 12.6793 16.3897 9.00005" stroke-width="3"></path></svg>
+              <input type="text" id="lnQuery" class="ln_search_input" placeholder="노선 번호, 기점·종점 검색" aria-label="노선 검색" autocomplete="off">
+              <button type="button" id="lnClear" class="ln_search_clear" aria-label="검색어 지우기" hidden>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+              </button>
+            </div>
+            <div class="ln_filter">
+              <button type="button" id="lnFilterBtn" class="ln_filter_btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lnFilterMenu">
+                <span id="lnFilterLabel">전체</span>
+                <svg class="ln_filter_chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+              </button>
+              <div id="lnFilterMenu" class="ln_filter_menu" role="listbox" aria-label="노선 유형" hidden>
+                <button type="button" class="ln_filter_opt" role="option" data-kind="" aria-selected="true">전체</button>
+                <button type="button" class="ln_filter_opt" role="option" data-kind="1" aria-selected="false">급행간선</button>
+                <button type="button" class="ln_filter_opt" role="option" data-kind="2" aria-selected="false">간선</button>
+                <button type="button" class="ln_filter_opt" role="option" data-kind="3" aria-selected="false">지선</button>
+                <button type="button" class="ln_filter_opt" role="option" data-kind="4" aria-selected="false">마을버스</button>
+                <button type="button" class="ln_filter_opt" role="option" data-kind="6" aria-selected="false">광역</button>
+                <button type="button" class="ln_filter_opt" role="option" data-kind="8" aria-selected="false">직행</button>
+              </div>
+            </div>
+          </div>
+          <div class="ln_recent">
+            <span class="ln_recent_label">최근 검색</span>
+            <div class="ln_recent_chips" id="lnRecentChips">
+              <button type="button" class="ln_recent_chip">03</button>
+              <button type="button" class="ln_recent_chip">01</button>
+              <button type="button" class="ln_recent_chip">급행03</button>
+              <button type="button" class="ln_recent_chip">05</button>
+              <button type="button" class="ln_recent_chip">09</button>
+              <button type="button" class="ln_recent_chip">16</button>
+              <button type="button" class="ln_recent_chip">07</button>
+              <button type="button" class="ln_recent_chip">177</button>
+              <button type="button" class="ln_recent_chip">담양3-1</button>
+              <button type="button" class="ln_recent_chip">수완03</button>
+            </div>
+          </div>
+        </section>
+        <!-- e: 검색 -->
+        <div class="ln_list_head">
+          <span class="ln_list_label" id="lnListLabel">전체 노선</span>
+          <span class="ln_list_count"><b id="lnListCount">0</b>개</span>
+        </div>
+        <!-- s: 노선 목록 -->
+        <section class="ln_card ln_card_list">
+          <div class="ln_list" id="lnList"></div>
+        </section>
+        <!-- e: 노선 목록 -->
+      </aside>
+      <!-- e: aside -->
+
+      <!-- s: 지도 영역 -->
+      <section class="ln_map">
+        <div class="ln_map_area" id="lnMap">
+          <p class="ln_map_placeholder">지도 영역</p>
+        </div>
+        <div class="ln_map_legend">
+          <span class="ln_legend_item"><i class="ln_legend_path"></i>운행 경로</span>
+          <span class="ln_legend_item"><i class="ln_legend_dot ln_legend_start"></i>기점</span>
+          <span class="ln_legend_item"><i class="ln_legend_dot ln_legend_end"></i>종점</span>
+          <span class="ln_legend_item"><i class="ln_legend_bus ln_legend_up"></i>상행</span>
+          <span class="ln_legend_item"><i class="ln_legend_bus ln_legend_down"></i>하행</span>
+          <span class="ln_legend_item"><b class="ln_legend_low">저상</b>저상버스</span>
+        </div>
+      </section>
+      <!-- e: 지도 영역 -->
+    </div>
+  </main>
+  <!-- e: main -->
+
+
+  <script src="../common/js/jquery-3.7.1.min.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/line_search.js"></script>
+</body>
+
+</html>

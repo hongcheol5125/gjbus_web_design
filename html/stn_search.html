@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="">
+  <!-- s: og -->
+  <meta property="og:locale" content="ko_kr">
+  <meta property="og:locale:alternate" content="en_us">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="전남광주통합특별시 광주버스운행정보">
+  <meta property="og:site_name" content="전남광주통합특별시 광주버스운행정보">
+  <meta property="og:url" content="">
+  <meta property="og:description" content="">
+  <meta property="og:image" content="">
+  <meta property="og:image:width" content="1100">
+  <meta property="og:image:height" content="740">
+  <!-- e: og -->
+  <title>광주버스운행정보</title>
+  <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon">
+  <link rel="stylesheet" href="../common/css/common.css">
+  <link rel="stylesheet" href="../common/css/reset.css">
+  <link rel="stylesheet" href="../common/css/typography.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+  <div class="ir_su">전남광주통합특별시 광주버스운행정보</div>
+  <div class="gnb_dim"></div>
+  <div class="m_gnb_dim"></div>
+  <div id="header"></div>
+
+  <!-- s: main -->
+  <main>
+    <h1 class="ir_su">정류소검색</h1>
+    <div class="bt_wrap ln_page">
+      <!-- s: aside -->
+      <aside class="bt_side ln_side stn_side" aria-label="정류소 검색">
+
+        <!-- s: 검색 카드 (목록 화면) -->
+        <div class="stn_list_view" id="stnListView">
+          <div class="ln_search_box">
+            <svg class="ln_search_icon" width="22" height="22" viewBox="-4.61 -4.82 55.6 55.6" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="19" cy="19" r="17" stroke-width="4"></circle><line x1="32.5334" y1="32.8782" x2="43.8782" y2="43.4666" stroke-width="5"></line><path d="M10.2525 24.7868C7.95785 16.2038 9.19376 12.6793 16.3897 9.00005" stroke-width="3"></path></svg>
+            <input type="search" id="stnQuery" class="ln_search_input" placeholder="정류소 이름, 번호 검색" aria-label="정류소명 또는 정류소번호 검색" autocomplete="off">
+            <button type="button" id="stnClear" class="ln_search_clear" aria-label="검색어 지우기" hidden>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+            </button>
+          </div>
+          <button type="button" id="stnNearbyBtn" class="stn_nearby_btn" aria-pressed="false">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path><circle cx="12" cy="12" r="8"></circle></svg>
+            <span>내 주변 정류소 찾기</span>
+          </button>
+          <div class="ln_recent">
+            <span class="ln_recent_label">최근 검색</span>
+            <div class="ln_recent_chips">
+              <button type="button" class="ln_recent_chip">광주과학기술원후문</button>
+              <button type="button" class="ln_recent_chip">첨단3지구제일풍경채(광주방향)</button>
+              <button type="button" class="ln_recent_chip">광주종합버스터미널</button>
+              <button type="button" class="ln_recent_chip">양동시장역(북)</button>
+              <button type="button" class="ln_recent_chip">용봉쌍용아파트</button>
+              <button type="button" class="ln_recent_chip">시청광주청사</button>
+              <button type="button" class="ln_recent_chip">대촌중학교</button>
+              <button type="button" class="ln_recent_chip">풍숙</button>
+            </div>
+          </div>
+
+          <!-- 검색 결과 -->
+          <div class="ln_list_head" id="stnResultHead" hidden>
+            <span class="ln_list_label" id="stnResultLabel">검색 결과</span>
+            <span class="ln_list_count"><b id="stnResultCount">0</b>곳</span>
+          </div>
+          <div class="ln_card_list" id="stnResult" hidden>
+            <div class="stn_list" id="stnList" role="list"></div>
+            <div class="stn_empty" id="stnEmpty" hidden>
+              <span class="stn_empty_icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="-6.41 -6.62 59.2 59.2" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="19" cy="19" r="17" stroke-width="4"></circle><line x1="32.5334" y1="32.8782" x2="43.8782" y2="43.4666" stroke-width="5"></line><path d="M12.93 19H25.07" stroke-width="4"></path></svg>
+              </span>
+              <strong class="stn_empty_title">검색 결과가 없습니다</strong>
+              <p class="stn_empty_desc">이름이나 번호를 다시 확인해 주세요</p>
+            </div>
+          </div>
+
+          <!-- 첫 화면 안내 -->
+          <div class="stn_idle" id="stnIdle">
+            <span class="stn_idle_icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.4A7 7 0 0 0 5 9.6C5 14.8 12 21 12 21z"></path><rect x="9" y="6.4" width="6" height="6.4" rx="1.4"></rect><path d="M9 10.6h6M10.4 15.2v.8M13.6 15.2v.8"></path></svg>
+            </span>
+            <h2 class="stn_idle_title">정류소를 찾아보세요</h2>
+            <p class="stn_idle_desc">정류소명이나 정류소번호를 두 글자 이상 입력하거나, ‘내 주변 정류소 찾기’로 가까운 정류소의 도착 정보를 바로 확인할 수 있어요.</p>
+          </div>
+        </div>
+        <!-- e: 검색 카드 -->
+
+        <!-- s: 정류소 상세 -->
+        <div class="stn_detail" id="stnDetail" hidden>
+          <div class="stn_detail_bar">
+            <button type="button" class="stn_detail_back" id="stnDetailBack">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+              목록으로
+            </button>
+            <span class="stn_detail_bar_label">정류소 정보</span>
+          </div>
+          <div class="stn_detail_name" id="stnDetailName"></div>
+          <div class="stn_detail_meta">
+            <span class="stn_detail_dir" id="stnDetailDir"></span>
+            <span class="stn_detail_no" id="stnDetailNo"></span>
+          </div>
+          <div class="stn_live_row">
+            <h2 class="stn_live_title">도착 정보</h2>
+            <span class="stn_live_time" id="stnLiveTime"></span>
+          </div>
+          <div class="stn_arrivals" id="stnArrivals"></div>
+        </div>
+        <!-- e: 정류소 상세 -->
+      </aside>
+      <!-- e: aside -->
+
+      <!-- s: 지도 영역 -->
+      <section class="ln_map">
+        <div class="ln_map_area">
+          <p class="ln_map_placeholder">지도 영역</p>
+        </div>
+        <div class="stn_map_float">
+          <div class="stn_map_head">
+            <strong class="stn_map_title" id="stnMapTitle">정류소 지도</strong>
+            <span class="stn_map_sub" id="stnMapSub">정류소를 검색하면 위치를 지도에 표시해요.</span>
+          </div>
+          <span class="stn_map_hint">지도를 확대하면 주변 정류소가 보여요.</span>
+        </div>
+        <div class="ln_map_legend">
+          <span class="ln_legend_item"><i class="stn_legend_pin stn_pin_result"></i>검색 결과</span>
+          <span class="ln_legend_item"><i class="stn_legend_pin stn_pin_near"></i>주변 정류소</span>
+          <span class="ln_legend_item"><i class="stn_legend_pin stn_pin_select"></i>선택한 정류소</span>
+          <span class="ln_legend_item"><i class="ln_legend_dot stn_pin_me"></i>내 위치</span>
+        </div>
+      </section>
+      <!-- e: 지도 영역 -->
+    </div>
+  </main>
+  <!-- e: main -->
+
+
+  <script src="../common/js/jquery-3.7.1.min.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/stn_search.js"></script>
+</body>
+
+</html>

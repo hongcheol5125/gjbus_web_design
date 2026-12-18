@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="">
+  <!-- s: og -->
+  <meta property="og:locale" content="ko_kr">
+  <meta property="og:locale:alternate" content="en_us">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="전남광주통합특별시 광주버스운행정보">
+  <meta property="og:site_name" content="전남광주통합특별시 광주버스운행정보">
+  <meta property="og:url" content="">
+  <meta property="og:description" content="">
+  <meta property="og:image" content="">
+  <meta property="og:image:width" content="1100">
+  <meta property="og:image:height" content="740">
+  <!-- e: og -->
+  <title>광주버스운행정보</title>
+  <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon">
+  <link rel="stylesheet" href="../common/css/common.css">
+  <link rel="stylesheet" href="../common/css/reset.css">
+  <link rel="stylesheet" href="../common/css/typography.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+  <div class="ir_su">전남광주통합특별시 광주버스운행정보</div>
+  <div class="gnb_dim"></div>
+  <div class="m_gnb_dim"></div>
+  <div id="header"></div>
+
+  <!-- s: main -->
+  <main>
+    <div class="visual_wrap">
+      <div class="title_wrap">
+        <div class="title">공지사항</div>
+        <!-- s: breadcrumb -->
+        <div class="breadcrumb">
+          <div><a href="index.html">홈</a></div>
+          <div><img src="../img/icon_arrow_single.svg" alt="구분"></div>
+          <div>이용안내</div>
+          <div><img src="../img/icon_arrow_single.svg" alt="구분"></div>
+          <div>공지사항</div>
+        </div>
+        <!-- e: breadcrumb -->
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="inner_wrap">
+        <!-- s: left_side -->
+        <section class="left_side">
+          <div class="title_area">
+            <div class="title">이용안내</div>
+            <div class="en_title">USE HELPER</div>
+          </div>
+          <div class="lnb_area">
+            <ul class="main">
+              <li><a href="notice.html">공지사항</a></li>
+              <li><a href="javascript:;" class="not">이용방법</a>
+                <ul class="sub">
+                  <li><a href="guide_bus.html">버스도착정보<img class="arrow" src="../img/icon_arrow_single.svg" alt="arrw"></a></li>
+                  <li><a href="guide_site.html">사이트 구성<img class="arrow" src="../img/icon_arrow_single.svg" alt="arrw"></a></li>
+                  <li><a href="https://www.data.go.kr/data/15157923/openapi.do" target="_blank">API 이용방법<img class="move" src="../img/icon_new_move.svg" alt="gotoSite"></a></li>
+                </ul>
+              </li>
+              <li><a href="faq.html">자주 묻는 질문</a></li>
+              <li><a href="sitemap.html">사이트맵</a></li>
+            </ul>
+          </div>
+        </section>
+        <!-- e: left_side -->
+        <!-- s: section -->
+        <section class="common">
+          <h1 class="title">공지사항</h1>
+          <!-- s: search_area -->
+          <div class="search_area">
+            <!-- s: select -->
+            <div class="select">
+              <select name="selectNotice" id="selectNotice" class="custom_select" placeholder="전체">
+                <option>전체</option>
+                <option>번호</option>
+                <option>글제목</option>
+                <option>내용</option>
+              </select>
+            </div>
+            <!-- e: select -->
+            <div class="search">
+              <div class="search_box">
+                <img src="../img/icon_search.svg" alt="icon">
+                <input type="text" id="ntQuery" class="search_input" placeholder="검색어를 입력해주세요." aria-label="공지사항 검색" autocomplete="off">
+              </div>
+            </div>
+          </div>
+          <!-- e: search_area -->
+          <!-- s: table -->
+          <div class="tab_con">
+            <div class="table_wrap">
+              <table class="table table_ellipsis table_hover">
+                <thead class="table_thead">
+                  <colgroup> 
+                    <col style="width: 10%;">
+                    <col style="width: 50%;">
+                    <col style="width: 20%;">
+                    <col style="width: 20%;">
+                  </colgroup>
+                  <tr>
+                    <th>번호</th>
+                    <th>제목</th>
+                    <th>등록일</th>
+                    <th>조회수</th>
+                  </tr>
+                </thead>
+                <tbody id="ntTbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <!-- e: table -->
+          <!-- s: pagination -->
+          <div class="pagination">
+            <ul id="ntPagination"></ul>
+          </div>
+          <!-- e: pagination -->
+        </section>
+        <!-- e: section -->
+      </div>
+    </div>
+  </main>
+  <!-- e: main -->
+
+  <div id="footer"></div>
+  
+
+
+
+  <script src="../common/js/jquery-3.7.1.min.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/notice_data.js"></script>
+  <script src="../js/notice.js"></script>
+</body>
+
+</html>
