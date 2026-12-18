@@ -526,7 +526,7 @@ section.common .title{
 
 /* s: footer */
 footer{
-  padding: 40px 50px 20px 50px;
+  padding: 28px 50px 14px 50px;
   background: var(--footer-bg);
   border-top-left-radius: 60px;
   border-top-right-radius: 60px;
@@ -541,7 +541,7 @@ footer .wrap{
 }
 .footer_logo div, .footer_logo span{
   font-family: 'Paperlogy';
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 1;
   color: var(--footer-logo-dark);
@@ -558,7 +558,7 @@ footer .wrap{
   text-align: right;
 }
 .footer_slogan div{
-  font-size: 50px;
+  font-size: 40px;
   line-height: 1.1;
   font-weight: 700;
   color: var(--footer-slogan-light);
@@ -573,12 +573,12 @@ footer .wrap{
 }
 .info_inner{
   display: flex;
-  gap: 40px;
-  margin-top: 12px;
+  gap: 32px;
+  margin-top: 8px;
 }
 .info_site{
-  margin-top: -20px;
-  margin-bottom: 20px;
+  margin-top: -14px;
+  margin-bottom: 12px;
 }
 .info_site .title{
   color: var(--color-primary);
@@ -3953,7 +3953,7 @@ section.sitemap h2 span{
 .main_inner{
   position: relative;
   z-index: 1;
-  max-width: 1820px;
+  max-width: 1600px;
   width: 100%;
   padding: 0 50px;
   margin: 0 auto;
@@ -4106,14 +4106,18 @@ section.sitemap h2 span{
 .main_board .main_inner{
   display: flex;
   justify-content: space-between;
-  gap: 35px;
+  gap: 40px;
 }
+/* 배너는 남는 폭을 차지(최대 1000px), 공지는 520px 고정 */
 .board_news{
-  flex: 0 1 840px;
+  flex: 1 1 auto;
+  max-width: 1000px;
   min-width: 0;
 }
 .board_notice{
-  flex: 1 1 685px;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 520px;
   min-width: 0;
 }
 .board_news .main_title,
@@ -4223,12 +4227,17 @@ section.sitemap h2 span{
 .main_notice_list{
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  flex: 1;
+  gap: 16px;
+}
+.main_notice_list li{
+  flex: 1;
+  min-height: 64px;
 }
 .main_notice_list a{
   display: flex;
   align-items: center;
-  height: 64px;
+  height: 100%;
   padding: 0 30px;
   border-radius: 30px;
   background: #f7f7f9;
@@ -4280,26 +4289,26 @@ section.sitemap h2 span{
 /* main service */
 .main_service{
   position: relative;
-  height: 476px;
-  margin-top: 94px;
+  height: 340px;
+  margin-top: 60px;
 }
 .main_service .service_bg{
   position: absolute;
   inset: 0 auto 0 calc(50% - 960px);
   width: 1820px;
-  border-top-right-radius: 300px;
+  border-top-right-radius: 220px;
   background: linear-gradient(to bottom, #eff5ff, var(--color-white));
   overflow: hidden;
 }
 .main_service .bg_text{
   position: absolute;
-  top: -13px;
+  top: -10px;
   right: 136px;
   font-family: 'Paperlogy';
-  font-size: 110px;
+  font-size: 84px;
   font-weight: 900;
   line-height: 1;
-  letter-spacing: -5.5px;
+  letter-spacing: -4.2px;
   white-space: nowrap;
   background: linear-gradient(to bottom, rgba(0,81,217,0.1), rgba(0,81,217,0));
   -webkit-background-clip: text;
@@ -4314,9 +4323,9 @@ section.sitemap h2 span{
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 367px;
-  height: 115px;
-  padding-bottom: 7px;
+  width: 300px;
+  height: 90px;
+  padding-bottom: 5px;
   border-radius: 0 0 200px 200px;
   background: var(--color-white);
   box-shadow: 0 0 60px rgba(108,4,148,0.15);
@@ -4326,9 +4335,9 @@ section.sitemap h2 span{
   content: '';
   position: absolute;
   bottom: 100%;
-  left: -69px;
-  width: 504px;
-  height: 64px;
+  left: -70px;
+  width: 440px;
+  height: 60px;
   background: var(--color-white);
 }
 .service_list{
@@ -4337,7 +4346,7 @@ section.sitemap h2 span{
   display: flex;
   justify-content: center;
   gap: 0;
-  padding: 149px 0 0 0;
+  padding: 100px 0 0 0;
   margin-left: -6px;
 }
 .service_list li{
@@ -4347,7 +4356,7 @@ section.sitemap h2 span{
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 31px;
+  gap: 18px;
 }
 .service_list .icon{
   position: relative;
@@ -4372,7 +4381,7 @@ section.sitemap h2 span{
 .service_list .icon_route .v4{ left: 71.1%; top: 17.14%; }
 .service_list span{
   font-family: 'Paperlogy';
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -1px;
@@ -4392,6 +4401,14 @@ section.sitemap h2 span{
   .board_news, .board_notice{
     flex: none;
     width: 100%;
+    max-width: none;
+  }
+  .main_notice_list li{
+    flex: none;
+    min-height: 0;
+  }
+  .main_notice_list a{
+    height: 64px;
   }
   .main_notice_list .subject{
     max-width: none;
